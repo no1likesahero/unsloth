@@ -1,4 +1,12 @@
 # lint workflow: license header step
 - name: License header check
-  continue-on-error: true   # informational, like the others
-  run: ./scripts/check-license-headers.sh --accept "SPDX" --accept "MIT" --accept "Apache-2.0" --accept "GNU"
+  # Informational until the repo is fully clean, then flip to blocking.
+  # Accepted IDs match verified licenses only (Ground rule: attribution
+  # requires checking upstream license first). Drop SPDX/GNU family tokens.
+  continue-on-error: true   # remove once first run passes clean
+  run: |
+    ./scripts/check-license-headers.sh \
+      --accept "MIT" \
+      --accept "Apache-2.0" \
+      --accept "AGPL-3.0" \
+      --accept "CC-BY-SA-4.0"
